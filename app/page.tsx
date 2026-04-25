@@ -1,65 +1,177 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useState } from "react";
+
+export default function LoginPage() {
+  const [showPassword, setShowPassword] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const isActive = email.trim() !== "" && password.trim() !== "";
+
+  const handleLogin = () => {
+    if (!isActive) return;
+    alert("Logging in...");
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <div style={styles.container}>
+      <div style={styles.card}>
+        {/* SVG LOGO (leaf attached to "o") */}
+        <div style={{ marginBottom: "25px" }}>
+          <svg width="220" height="80" viewBox="0 0 600 200">
+            <defs>
+              <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#7b2c8e" />
+                <stop offset="100%" stopColor="#3b82c4" />
+              </linearGradient>
+
+              <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stopColor="#3b82c4" />
+                <stop offset="100%" stopColor="#7ed6f7" />
+              </linearGradient>
+            </defs>
+
+            {/* "mang" */}
+            <text x="0" y="140" fontSize="140" fontWeight="700" fill="url(#grad1)">
+              mang
+            </text>
+
+            {/* group for "o" + leaf */}
+            <g transform="translate(420, 0)">
+              <text y="140" fontSize="140" fontWeight="700" fill="url(#grad2)">
+                o
+              </text>
+
+              {/* attached leaf */}
+              <ellipse
+                cx="85"
+                cy="18"
+                rx="18"
+                ry="11"
+                fill="#ff5a3c"
+                transform="rotate(-25 85 18)"
+              />
+            </g>
+          </svg>
+        </div>
+
+        {/* EMAIL */}
+        <input
+          type="text"
+          placeholder="email / username"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          style={styles.input}
+          onFocus={(e) => (e.target.style.border = "1px solid #3b82c4")}
+          onBlur={(e) => (e.target.style.border = "1px solid #e5e5e5")}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+        {/* PASSWORD */}
+        <div style={styles.passwordWrapper}>
+          <input
+            type={showPassword ? "text" : "password"}
+            placeholder="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            style={{ ...styles.input, marginBottom: 0 }}
+            onFocus={(e) => (e.target.style.border = "1px solid #3b82c4")}
+            onBlur={(e) => (e.target.style.border = "1px solid #e5e5e5")}
+          />
+
+          <span
+            style={styles.eye}
+            onClick={() => setShowPassword(!showPassword)}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            👁
+          </span>
         </div>
-      </main>
+
+        {/* BUTTON */}
+        <div style={{ display: "flex", justifyContent: "center" }}>
+          <button
+            onClick={handleLogin}
+            style={{
+              ...styles.button,
+              background: isActive ? "#3b82c4" : "#d9d9d9",
+              cursor: isActive ? "pointer" : "not-allowed",
+            }}
+            onMouseEnter={(e) => {
+              if (isActive) e.currentTarget.style.opacity = "0.9";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.opacity = "1";
+            }}
+          >
+            Log In
+          </button>
+        </div>
+
+        {/* FORGOT */}
+        <p style={styles.forgot}>Forgot your password?</p>
+      </div>
     </div>
   );
 }
+
+const styles: { [key: string]: React.CSSProperties } = {
+  container: {
+    height: "100vh",
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+  },
+
+  card: {
+    background: "#f7f7f7",
+    padding: "40px",
+    borderRadius: "12px",
+    width: "320px",
+    textAlign: "center",
+    boxShadow: "0 8px 20px rgba(0,0,0,0.15)",
+  },
+
+  input: {
+    width: "100%",
+    padding: "10px",
+    marginBottom: "15px",
+    borderRadius: "6px",
+    border: "1px solid #e5e5e5",
+    background: "#ffffff",
+    outline: "none",
+    fontSize: "13px",
+  },
+
+  passwordWrapper: {
+    position: "relative",
+    marginBottom: "15px",
+  },
+
+  eye: {
+    position: "absolute",
+    right: "12px",
+    top: "50%",
+    transform: "translateY(-50%)",
+    cursor: "pointer",
+    fontSize: "14px",
+  },
+
+  button: {
+    width: "110px",
+    padding: "7px",
+    border: "none",
+    borderRadius: "6px",
+    color: "#ffffff",
+    marginTop: "12px",
+    fontWeight: "500",
+    fontSize: "13px",
+    transition: "0.2s",
+  },
+
+  forgot: {
+    marginTop: "15px",
+    fontSize: "12px",
+    color: "#3b82c4",
+    cursor: "pointer",
+  },
+};
